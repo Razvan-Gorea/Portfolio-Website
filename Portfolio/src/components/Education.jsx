@@ -6,7 +6,7 @@ function Education() {
 
   const degrees = [
     {
-      degree: "M.Sc. in Computing",
+      degree: "M.Sc. in Computing (2.1 Achieved)",
       major: "Artificial Intelligence",
       institution: "Dublin City University",
       period: "2025 — 2026",

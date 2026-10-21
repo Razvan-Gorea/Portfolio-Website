@@ -54,7 +54,7 @@ function About() {
               style={{ fontSize: '0.5rem', marginTop: '0.35rem' }}
             >▸</span>
             <span className="text-[#FFFFFF]" style={{ fontSize: '0.875rem', lineHeight: '1.6' }}>
-              MSc Artificial Intelligence @ Dublin City University — expected Oct 2026
+              MSc Artificial Intelligence @ Dublin City University (completed)
             </span>
           </li>
           <li className="flex items-start gap-2">
