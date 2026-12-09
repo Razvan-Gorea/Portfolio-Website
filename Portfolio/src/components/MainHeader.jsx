@@ -40,7 +40,7 @@ function Intro({ done }) {
             APIs to LLM-powered agents and ML pipelines.
           </p>
           <p className="text-[#FFFFFF] text-body-lg leading-relaxed">
-            I care about clean architecture, thoughtful UX, and software that solves real problems.
+            I care about clean well thought out architecture, thoughtful UX, and software that solves real data driven problems.
             Currently seeking graduate roles in{" "}
             <span className="text-[#F2E9D8] font-medium">software engineering</span> or{" "}
             <span className="text-[#F2E9D8] font-medium">applied AI</span>.
