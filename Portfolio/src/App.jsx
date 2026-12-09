@@ -1,15 +1,25 @@
-import NavigationBar from "./components/NavigationBar";
+import { useState } from "react";
+import Toolbar from "./components/Toolbar";
 import MainHeader from "./components/MainHeader";
-import About from "./components/About";
-import Education from "./components/Education";
-import Certifications from "./components/Certifications";
 import Technologies from "./components/Technologies";
 import Projects from "./components/Projects";
+import History from "./components/History";
 import Footer from "./components/Footer";
-import ScrollToNextButton from "./components/ScrollToNextButton";
 import CursorGlow from "./components/CursorGlow";
 
 function App() {
+  const [filter, setFilter] = useState(null);
+  const [runAll, setRunAll] = useState(0); // bump to re-run every cell
+  const [busy, setBusy] = useState(false);
+
+  const toggleFilter = (t) => setFilter((f) => (f === t ? null : t));
+
+  const handleRunAll = () => {
+    setRunAll((n) => n + 1);
+    setBusy(true);
+    setTimeout(() => setBusy(false), 900);
+  };
+
   return (
     <>
       {/* Grain overlay */}
@@ -41,37 +51,15 @@ function App() {
       <CursorGlow />
 
       <div id="top" className="relative z-10">
-        <NavigationBar />
-        <MainHeader />
-
-        {/* About / Education / Skills */}
-        <div
-          id="about"
-          className="section-px grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8"
-        >
-          <div className="lg:col-span-3">
-            <About />
-          </div>
-          <div className="lg:col-span-2 flex flex-col gap-6">
-            <Education />
-            <Certifications />
-            <div id="technologies">
-              <Technologies />
-            </div>
-          </div>
-        </div>
-
-        {/* Section divider */}
-        <div className="sep mx-6 sm:mx-12 md:mx-20 lg:mx-32 my-20 sm:my-24" />
-
-        <div id="projects">
-          <Projects />
-        </div>
-
-        <Footer />
+        <Toolbar busy={busy} onRunAll={handleRunAll} />
+        <main className="mx-auto max-w-[56rem] px-4 sm:px-6 pt-10 pb-16">
+          <MainHeader runAll={runAll} />
+          <Technologies filter={filter} onFilter={toggleFilter} runAll={runAll} />
+          <Projects filter={filter} runAll={runAll} />
+          <History runAll={runAll} />
+          <Footer runAll={runAll} />
+        </main>
       </div>
-
-      <ScrollToNextButton />
     </>
   );
 }

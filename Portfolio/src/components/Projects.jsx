@@ -1,10 +1,8 @@
-import { useInViewAnimation } from "../hooks/useInViewAnimation";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { useState } from "react";
+import Cell from "./Cell";
+import { FaGithub, FaExternalLinkAlt, FaChevronRight } from "react-icons/fa";
 
-function Projects() {
-  const { ref, isVisible } = useInViewAnimation(200);
-
-  const projects = [
+const projects = [
   {
     title: "Full Stack Multi-Agent Application",
     description:
@@ -32,94 +30,133 @@ function Projects() {
     description:
       "A multi-phase machine learning pipeline that classifies images as Real or AI-Generated, fusing 81 hand-crafted signal-processing features with deep EfficientNet-B3 CNN embeddings through an MLP fusion head.",
     technologies: ["Python", "PyTorch", "XGBoost", "Scikit-Learn"],
-    github: "https://github.com/Razvan-Gorea/AI-Image-Detection-Project", // Add your GitHub link here
+    github: "https://github.com/Razvan-Gorea/AI-Image-Detection-Project",
   },
   {
     title: "Waste Type Classification",
     description:
       "A deep learning project comparing four CNN architectures for classifying waste images into six categories, with systematic evaluation of preprocessing pipelines and data balancing strategies including SMOTE and DeepSMOTE.",
     technologies: ["Python", "PyTorch", "Fastai", "Scikit-Learn"],
-    github: "https://github.com/Razvan-Gorea/Waste-Classification-Project", // Add your GitHub link here
+    github: "https://github.com/Razvan-Gorea/Waste-Classification-Project",
   },
   {
     title: "Bitcoin Price Forecasting",
     description:
       "A time-series machine learning project forecasting Bitcoin closing prices using SARIMAX, XGBoost, and Random Forest models with lag-based feature engineering and a rolling walk-forward evaluation strategy.",
     technologies: ["Python", "Scikit-Learn", "Pandas", "Matplotlib"],
-    github: "https://github.com/Razvan-Gorea/Forecasting-Bitcoin", // Add your GitHub link here
+    github: "https://github.com/Razvan-Gorea/Forecasting-Bitcoin",
   },
 ];
 
+// The "CI/CD" chip also covers "GitLab CI".
+const uses = (p, t) => p.technologies.includes(t) || (t === "CI/CD" && p.technologies.includes("GitLab CI"));
+
+// Cell 3: the input line always matches the filter the table applies.
+function Projects({ filter, runAll }) {
+  const [open, setOpen] = useState(null);
+  const rows = projects.map((p, i) => ({ ...p, i })).filter((p) => !filter || uses(p, filter));
+
+  const code = filter ? (
+    <>
+      projects.<span className="tok-fn">query</span>(<span className="tok-str">"'{filter}' in tech"</span>)
+    </>
+  ) : (
+    <>
+      projects <span className="tok-com"># 6 rows</span>
+    </>
+  );
+
   return (
-    <div
-      ref={ref}
-      className={`section-px transition-all duration-700 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      }`}
-    >
-      {/* Section header */}
-      <div className="flex items-center gap-3 mb-8">
-        <span className="section-num">05</span>
-        <div className="h-px flex-1 bg-[#2E2B27]" />
-        <span className="section-label">Selected Projects</span>
-      </div>
+    <Cell n={3} code={code} runAll={runAll} delay={100}>
+      {rows.length === 0 ? (
+        <p className="code text-[#9C9285]">
+          Empty DataFrame{"\n"}Columns: [title, tech, links]{"\n"}Index: []
+        </p>
+      ) : (
+        <table className="out-table">
+          <thead>
+            <tr>
+              <th className="w-8"></th>
+              <th>title</th>
+              <th className="hidden sm:table-cell">tech</th>
+              <th className="text-right">links</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((p) => {
+              const isOpen = open === p.title;
+              return (
+                <FragmentRow key={p.title} p={p} isOpen={isOpen} onToggle={() => setOpen(isOpen ? null : p.title)} />
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+      <p className="section-label mt-3" style={{ color: "#4A453D" }}>
+        {rows.length} {rows.length === 1 ? "row" : "rows"} × 3 columns
+      </p>
+    </Cell>
+  );
+}
 
-      {/* Projects grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
-        {projects.map((project, index) => (
-          <article key={index} className="card project-card group flex flex-col">
-            <div className="flex items-start justify-between gap-4 mb-3">
-              <h3
-                className="font-display font-bold text-[#F2E9D8] leading-tight"
-                style={{ fontSize: 'clamp(1.125rem, 2.5vw, 1.5rem)' }}
-              >
-                {project.title}
-              </h3>
-
-              <div className="flex gap-3 flex-shrink-0 pt-0.5">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="accent-link"
-                  aria-label={`${project.title} on GitHub`}
-                >
-                  <FaGithub className="w-5 h-5 sm:w-6 sm:h-6" />
-                </a>
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="accent-link"
-                    aria-label={`${project.title} live demo`}
-                  >
-                    <FaExternalLinkAlt className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <p className="text-[#9C9285] text-body mb-5 leading-relaxed flex-1">
-              {project.description}
-            </p>
-
+function FragmentRow({ p, isOpen, onToggle }) {
+  return (
+    <>
+      <tr className="border-b border-[#2E2B27]">
+        <td className="section-label">{p.i}</td>
+        <td>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={isOpen}
+            className="flex items-center gap-2 text-left font-display font-bold text-[#F2E9D8] hover:text-[#D97A4E] transition-colors"
+          >
+            <FaChevronRight
+              className="w-2.5 h-2.5 flex-shrink-0 transition-transform duration-200"
+              style={{ transform: isOpen ? "rotate(90deg)" : "none" }}
+              aria-hidden="true"
+            />
+            {p.title}
+          </button>
+        </td>
+        <td className="hidden sm:table-cell">
+          <span className="flex gap-1.5">
+            {p.technologies.slice(0, 2).map((t) => (
+              <span key={t} className="tech-tag px-2 py-0.5 text-[#9C9285] border border-[#2E2B27]" style={{ borderRadius: "2px" }}>
+                {t}
+              </span>
+            ))}
+          </span>
+        </td>
+        <td>
+          <span className="flex justify-end gap-3">
+            <a href={p.github} target="_blank" rel="noopener noreferrer" className="accent-link" aria-label={`${p.title} on GitHub`}>
+              <FaGithub className="w-4 h-4" />
+            </a>
+            {p.demo && (
+              <a href={p.demo} target="_blank" rel="noopener noreferrer" className="accent-link" aria-label={`${p.title} live demo`}>
+                <FaExternalLinkAlt className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </span>
+        </td>
+      </tr>
+      {isOpen && (
+        <tr className="border-b border-[#2E2B27]">
+          <td></td>
+          <td colSpan={3} className="pb-5">
+            <p className="text-[#9C9285] text-body leading-relaxed mb-3 max-w-2xl">{p.description}</p>
             <div className="flex flex-wrap gap-1.5">
-              {project.technologies.map((tech, i) => (
-                <span
-                  key={i}
-                  className="tech-tag px-2.5 py-1 text-[#9C9285] border border-[#2E2B27]
-                             transition-colors duration-200 group-hover:border-[#4A453D]"
-                  style={{ borderRadius: '2px' }}
-                >
-                  {tech}
+              {p.technologies.map((t) => (
+                <span key={t} className="tech-tag px-2.5 py-1 text-[#9C9285] border border-[#2E2B27]" style={{ borderRadius: "2px" }}>
+                  {t}
                 </span>
               ))}
             </div>
-          </article>
-        ))}
-      </div>
-    </div>
+          </td>
+        </tr>
+      )}
+    </>
   );
 }
 
