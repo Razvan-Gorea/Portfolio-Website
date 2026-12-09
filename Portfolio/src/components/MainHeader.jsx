@@ -25,21 +25,14 @@ function Intro({ done }) {
         </h1>
         <div className="sep-accent my-5" />
 
-        <p
-          className="font-display font-semibold uppercase text-[#D97A4E] mb-6"
-          style={{ fontSize: "clamp(0.8125rem, 1.8vw, 1.0625rem)", letterSpacing: "0.22em" }}
-        >
-          Developer
-        </p>
-
         <div className="space-y-4 max-w-2xl">
-          <p className="text-[#FFFFFF] text-body-lg leading-relaxed">
+          <p className="text-[#9C9285] text-body leading-relaxed">
             I'm a Computer Science graduate from Dublin City University with a{" "}
             <span className="text-[#F2E9D8] font-medium">Master's in Artificial Intelligence</span>.
             I build full-stack applications and intelligent systems, from React frontends and Python
             APIs to LLM-powered agents and ML pipelines.
           </p>
-          <p className="text-[#FFFFFF] text-body-lg leading-relaxed">
+          <p className="text-[#9C9285] text-body leading-relaxed">
             I care about clean well thought out architecture, thoughtful UX, and software that solves real data driven problems.
             Currently seeking graduate roles in{" "}
             <span className="text-[#F2E9D8] font-medium">software engineering</span> or{" "}
