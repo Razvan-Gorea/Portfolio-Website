@@ -29,7 +29,7 @@ function Intro({ done }) {
           className="font-display font-semibold uppercase text-[#D97A4E] mb-6"
           style={{ fontSize: "clamp(0.8125rem, 1.8vw, 1.0625rem)", letterSpacing: "0.22em" }}
         >
-          Full-Stack Developer
+          Developer
         </p>
 
         <div className="space-y-4 max-w-2xl">
