@@ -3,32 +3,27 @@
 @theme {
   --color-canvas: #0A0A0A;
   --color-panel: #161616;
-  --color-tile: #161616;
   --color-edge: #2E2B27;
   --color-edge-hi: #4A453D;
   --color-terracotta: #D97A4E;
   --color-ink: #F2E9D8;
-  --color-ink-soft: #FFFFFF;
   --color-ink-muted: #9C9285;
-  --color-ink-faint: #9C9285;
-}
-
-:root {
-  --accent: #D97A4E;
-  --accent-dim: rgba(217, 122, 78, 0.08);
-  --border: #2E2B27;
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --nav-height: 4.5rem;
+  --font-display: 'Shippori Mincho', serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-#about,
-#technologies,
-#projects {
-  scroll-margin-top: var(--nav-height);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Sticky nav is 3.5rem tall. */
+#projects,
+#experience,
+#contact {
+  scroll-margin-top: 4.5rem;
 }
 
 body {
@@ -37,16 +32,6 @@ body {
   font-family: 'Zen Kaku Gothic New', sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#root {
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-#root.loaded {
-  opacity: 1;
 }
 
 ::selection {
@@ -59,29 +44,6 @@ body {
   outline-offset: 2px;
 }
 
-/* ── Grain overlay ──────────────────────────────────── */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.04;
-}
-
-/* ── Typography ─────────────────────────────────────── */
-.font-display {
-  font-family: 'Shippori Mincho', serif;
-}
-
-.hero-text {
-  font-family: 'Shippori Mincho', serif;
-  font-weight: 500;
-  line-height: 1.05;
-  color: #F2E9D8;
-  font-size: clamp(3rem, 10vw, 10rem);
-}
-
-/* ── Body copy (fluid, replaces old .responsive-text-*) ─ */
 .text-body {
   font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.0625rem);
   line-height: 1.7;
@@ -92,166 +54,6 @@ body {
   line-height: 1.75;
 }
 
-/* ── Labels ─────────────────────────────────────────── */
-.section-label {
-  font-family: 'Zen Kaku Gothic New', sans-serif;
-  font-size: 0.9375rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #9C9285;
-}
-
-/* ── Hero atmospheric glow ──────────────────────────── */
-.hero-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 65% 45% at 10% 80%, rgba(217, 122, 78, 0.08) 0%, transparent 62%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ── Tech tag ───────────────────────────────────────── */
-.tech-tag {
-  font-family: 'Zen Kaku Gothic New', sans-serif;
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-}
-
-/* ── Separators ─────────────────────────────────────── */
-.sep {
-  height: 1px;
-  background: #2E2B27;
-  width: 100%;
-}
-
-.sep-accent {
-  height: 1px;
-  background: linear-gradient(90deg, #D97A4E 0%, transparent 55%);
-  width: 100%;
-}
-
-/* ── Glass nav ──────────────────────────────────────── */
-.glass-dark {
-  background: rgba(22, 22, 22, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #2E2B27;
-}
-
-/* ── Section container padding ───────────────────────── */
-.section-px {
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .section-px { padding-left: 3rem; padding-right: 3rem; }
-}
-
-@media (min-width: 768px) {
-  .section-px { padding-left: 5rem; padding-right: 5rem; }
-}
-
-@media (min-width: 1024px) {
-  .section-px { padding-left: 8rem; padding-right: 8rem; }
-}
-
-/* ── Card ───────────────────────────────────────────── */
-.card {
-  background: #161616;
-  border: 1px solid #2E2B27;
-  border-radius: 4px;
-  padding: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .card { padding: 2rem; }
-}
-
-@media (min-width: 1024px) {
-  .card { padding: 2.5rem; }
-}
-
-/* ── Nav bar ──────────────────────────────────────────── */
-.nav-link {
-  font-family: 'Zen Kaku Gothic New', sans-serif;
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #9C9285;
-  transition: color 0.2s ease;
-}
-
-.nav-link:hover {
-  color: #D97A4E;
-}
-
-.nav-mobile-panel {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  border-top: 1px solid #2E2B27;
-}
-
-/* ── Skill chip ─────────────────────────────────────── */
-.skill-chip {
-  border: 1px solid #2E2B27;
-  color: #9C9285;
-  font-family: 'Zen Kaku Gothic New', sans-serif;
-  font-size: 0.9375rem;
-  letter-spacing: 0.03em;
-  border-radius: 2px;
-  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-  background: transparent;
-  cursor: default;
-}
-
-.skill-chip:hover {
-  border-color: #D97A4E;
-  color: #D97A4E;
-  background: rgba(217, 122, 78, 0.07);
-  box-shadow: 0 0 0 1px rgba(217, 122, 78, 0.12), inset 0 0 14px rgba(217, 122, 78, 0.05);
-}
-
-/* ── Nav icon ───────────────────────────────────────── */
-.nav-icon {
-  color: #9C9285;
-  transition: color 0.2s ease;
-  padding: 0.45rem;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nav-icon:hover {
-  color: #D97A4E;
-}
-
-/* ── Cursor blink ───────────────────────────────────── */
-@keyframes blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-.cursor-blink {
-  animation: blink 1s step-end infinite;
-  color: #D97A4E;
-  text-shadow: 0 0 10px rgba(217, 122, 78, 0.7), 0 0 24px rgba(217, 122, 78, 0.3);
-}
-
-/* ── Project card ─────────────────────────────────────── */
-.project-card {
-  transition: border-color 0.3s var(--ease);
-}
-
-.project-card:hover,
-.project-card:focus-within {
-  border-color: #4A453D;
-}
-
-/* ── Accent link ────────────────────────────────────── */
 .accent-link {
   color: #9C9285;
   transition: color 0.2s ease;
@@ -262,58 +64,4 @@ body {
 
 .accent-link:hover {
   color: #D97A4E;
-}
-
-/* ── Notebook cells ─────────────────────────────────── */
-.cell-gutter {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  color: #9C9285;
-  padding: 1rem 0 0.25rem;
-  white-space: nowrap;
-}
-.cell-gutter.in { color: #D97A4E; }
-@media (min-width: 640px) {
-  .cell-gutter { text-align: right; }
-}
-
-.cell-input {
-  background: #161616;
-  border: 1px solid #2E2B27;
-  border-radius: 4px;
-  padding: 0.875rem 4.5rem 0.875rem 1rem;
-  margin-top: 0.5rem;
-}
-
-.code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: #F2E9D8;
-}
-.tok-kw  { color: #D97A4E; }
-.tok-str { color: #F2E9D8; }
-.tok-fn  { color: #FFFFFF; font-weight: 500; }
-.tok-com { color: #4A453D; font-style: italic; }
-
-.out-table { width: 100%; border-collapse: collapse; }
-.out-table th {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: #9C9285;
-  text-align: left;
-  padding: 0 0.75rem 0.5rem 0;
-  border-bottom: 1px solid #4A453D;
-}
-.out-table td { padding: 0.75rem 0.75rem 0.75rem 0; vertical-align: middle; }
-
-.skill-chip[aria-pressed="true"] {
-  border-color: #D97A4E;
-  color: #D97A4E;
-  background: rgba(217, 122, 78, 0.07);
-  box-shadow: 0 0 0 1px rgba(217, 122, 78, 0.12), inset 0 0 14px rgba(217, 122, 78, 0.05);
 }

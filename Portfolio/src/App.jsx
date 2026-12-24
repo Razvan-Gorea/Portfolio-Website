@@ -1,66 +1,50 @@
-import { useState } from "react";
-import Toolbar from "./components/Toolbar";
-import MainHeader from "./components/MainHeader";
-import Technologies from "./components/Technologies";
+import { useState, useEffect } from "react";
+import NavBar from "./components/NavBar";
+import Hero from "./components/Hero";
 import Projects from "./components/Projects";
-import History from "./components/History";
-import Footer from "./components/Footer";
-import CursorGlow from "./components/CursorGlow";
+import Experience from "./components/Experience";
+import Contact from "./components/Contact";
+import CaseStudy from "./pages/CaseStudy";
+import { findProject } from "./data/projects";
+
+// Dependency-free routing: "#/projects/<slug>" shows a case study; any other hash is a home-page anchor.
+const caseSlug = (hash) => hash.match(/^#\/projects\/([\w-]+)$/)?.[1] ?? null;
 
 function App() {
-  const [filter, setFilter] = useState(null);
-  const [runAll, setRunAll] = useState(0); // bump to re-run every cell
-  const [busy, setBusy] = useState(false);
+  const [hash, setHash] = useState(window.location.hash);
 
-  const toggleFilter = (t) => setFilter((f) => (f === t ? null : t));
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
 
-  const handleRunAll = () => {
-    setRunAll((n) => n + 1);
-    setBusy(true);
-    setTimeout(() => setBusy(false), 900);
-  };
+  const project = findProject(caseSlug(hash));
+
+  // After a route change, scroll to the anchor (home) or the top (case study).
+  useEffect(() => {
+    if (project) return window.scrollTo(0, 0);
+    const id = hash.startsWith("#/") ? "" : hash.slice(1);
+    document.getElementById(id)?.scrollIntoView();
+    if (!id) window.scrollTo(0, 0);
+  }, [hash, project]);
 
   return (
-    <>
-      {/* Grain overlay */}
-      <div className="grain-overlay" aria-hidden="true">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <filter id="grain-filter">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.85"
-              numOctaves="4"
-              stitchTiles="stitch"
-              result="noise"
-            />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#grain-filter)" />
-        </svg>
-      </div>
-
-      {/* Ambient terracotta glow — top-left corner, always visible */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          background: 'radial-gradient(ellipse 55% 35% at 0% 0%, rgba(217, 122, 78, 0.07) 0%, transparent 65%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <CursorGlow />
-
-      <div id="top" className="relative z-10">
-        <Toolbar busy={busy} onRunAll={handleRunAll} />
-        <main className="mx-auto max-w-[56rem] px-4 sm:px-6 pt-10 pb-16">
-          <MainHeader runAll={runAll} />
-          <Technologies filter={filter} onFilter={toggleFilter} runAll={runAll} />
-          <Projects filter={filter} runAll={runAll} />
-          <History runAll={runAll} />
-          <Footer runAll={runAll} />
-        </main>
-      </div>
-    </>
+    <div id="top">
+      <NavBar />
+      <main className="mx-auto max-w-[56rem] px-4 sm:px-6">
+        {project ? (
+          <CaseStudy project={project} />
+        ) : (
+          <>
+            <Hero />
+            <Projects />
+            <Experience />
+            <Contact />
+          </>
+        )}
+      </main>
+    </div>
   );
 }
 
